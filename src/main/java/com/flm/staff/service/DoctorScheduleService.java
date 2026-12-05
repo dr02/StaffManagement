@@ -4,7 +4,8 @@ import java.time.LocalDate;
 import java.util.List;
 
 public interface DoctorScheduleService {
-	boolean markAvailability(String staffId, List<LocalDate> dates);
-	String markUnavailbility(String staffId, List<LocalDate> dates);
+	String markAvailability(String staffId, List<LocalDate> dates);
+	List<LocalDate> markUnavailbility(String staffId, List<LocalDate> dates);
 	boolean checkDoctorAvailabilityOnDate(String staffId, String date);
+	List<LocalDate> getDoctorUnavailableDates(String doctorId);
 }

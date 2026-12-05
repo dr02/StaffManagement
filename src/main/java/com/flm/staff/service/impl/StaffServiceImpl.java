@@ -3,15 +3,28 @@ package com.flm.staff.service.impl;
 import java.util.List;
 import java.util.Optional;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.flm.staff.builder.StaffBuilder;
 import com.flm.staff.builder.StaffDTOBuilder;
+import com.flm.staff.dao.StaffDetailsRepository;
 import com.flm.staff.dao.StaffRepository;
+import com.flm.staff.dto.EmailRequestDto;
+import com.flm.staff.dto.LoginRequest;
+import com.flm.staff.dto.LoginResponse;
 import com.flm.staff.dto.RegisterStaffDTO;
+import com.flm.staff.dto.ResetPasswordRequest;
 import com.flm.staff.dto.StaffDetailsDTO;
+import com.flm.staff.exception.DoctorNotFoundException;
 import com.flm.staff.exception.StaffNotFoundException;
+import com.flm.staff.model.Specialization;
 import com.flm.staff.model.Staff;
+import com.flm.staff.model.StaffDetails;
+import com.flm.staff.model.StaffType;
+import com.flm.staff.security.JwtAuthService;
 import com.flm.staff.service.StaffService;
 
 import lombok.RequiredArgsConstructor;
@@ -21,19 +34,47 @@ import lombok.RequiredArgsConstructor;
 public class StaffServiceImpl implements StaffService{
 
 	private final StaffRepository staffRepository;
+	private final StaffDetailsRepository staffDetailsRepository;
+	private final PasswordEncoder passwordEncoder;
+	private final JwtAuthService jwtAuthService;
 	
 	@Override
 	public StaffDetailsDTO registerStaff(RegisterStaffDTO registerStaffDTO) {
+		if(staffRepository.findByEmail(registerStaffDTO.getEmail()).isPresent()) throw new IllegalArgumentException("Email: "+registerStaffDTO.getEmail()+" is already registered.");
+		if(staffRepository.findByPhoneNumber(registerStaffDTO.getPhoneNumber()).isPresent()) throw new IllegalArgumentException("Phone Number: "+registerStaffDTO.getPhoneNumber()+" is already registered.");
+
 		Staff staff = StaffBuilder.buildStaffUsingRegisterStaffDTO(registerStaffDTO);
-		Staff savedStaffDetails = staffRepository.save(staff);
-		StaffDetailsDTO staffDetailsDto = StaffDTOBuilder.buildStaffDetailsDTOUsingStaff(savedStaffDetails);
-		return staffDetailsDto;
+		Staff registeredStaffDetails = staffRepository.save(staff);
+		
+		if(registeredStaffDetails.getStaffType() == StaffType.DOCTOR || registeredStaffDetails.getSpecialization() == Specialization.RECEPTIONIST) {
+			sendNotification(registeredStaffDetails);
+		}
+		
+		return StaffDTOBuilder.buildStaffDetailsDTOUsingStaff(registeredStaffDetails);
+	}
+	
+	private void sendNotification(Staff staff) {
+		String tempPassword = StaffBuilder.getPlainPassword();
+		EmailRequestDto emailReq = new EmailRequestDto();
+		emailReq.setTo(staff.getStaffDetails().getEmail());
+		emailReq.setBody("<h1>Registered Successfully!</h1><p><strong>Temporary Password: </strong>"+tempPassword+"</p>");
+		emailReq.setSubject("Welcome to MedSync");
+		
+		try {
+			System.out.println("Use external service to send emails");
+			System.out.println("Email request details to :"+emailReq.getTo()+" with subject:"+emailReq.getSubject());
+			System.out.println("Email Body "+emailReq.getBody());
+		} catch (Exception e) {
+			System.err.println("Exception: "+e.getMessage());
+			e.printStackTrace();
+		} finally {
+			StaffBuilder.clearPlainPassword();
+		}
 	}
 
 	@Override
 	public StaffDetailsDTO updateStaff(String staffId, RegisterStaffDTO registerStaffDTO) {
-		Long id = Long.parseLong(staffId);
-		Optional<Staff> optional = findStaffByStaffId(id);
+		Optional<Staff> optional = findStaffByStaffId(staffId);
 		Staff staff = optional.orElseThrow(() -> new StaffNotFoundException("Staff ID: "+staffId+" not found."));
 		
 		boolean existsByPhoneNumberAndIdNot = staffRepository.existsByPhoneNumberAndStaffIdNot(registerStaffDTO.getPhoneNumber(), staff.getStaffId());
@@ -48,15 +89,9 @@ public class StaffServiceImpl implements StaffService{
 		return StaffDTOBuilder.buildStaffDetailsDTOUsingStaff(updatedStaff);
 	}
 
-	private Optional<Staff> findStaffByStaffId(Long id) {
-		Optional<Staff> optional = staffRepository.findById(id);
-		return optional;
-	}
-
 	@Override
 	public StaffDetailsDTO getStaffByStaffId(String staffId) {
-		Long id = Long.parseLong(staffId);
-		Optional<Staff> optional = findStaffByStaffId(id);
+		Optional<Staff> optional = findStaffByStaffId(staffId);
 		Staff staff = optional.orElseThrow(() -> new StaffNotFoundException("Staff ID: "+staffId+" not found."));
 		return StaffDTOBuilder.buildStaffDetailsDTOUsingStaff(staff);
 	}
@@ -72,8 +107,7 @@ public class StaffServiceImpl implements StaffService{
 
 	@Override
 	public String deleteStaffByStaffId(String staffId) {
-		Long id = Long.parseLong(staffId);
-		Optional<Staff> optional = findStaffByStaffId(id);
+		Optional<Staff> optional = findStaffByStaffId(staffId);
 		Staff staff = optional.orElseThrow(() -> new StaffNotFoundException("Staff ID: "+staffId+" not found."));
 		staff.setIsEmployeeActive(false);
 		staff.setCanLogin(false);
@@ -82,4 +116,71 @@ public class StaffServiceImpl implements StaffService{
 		return fullName;
 	}
 
+	@Override
+	public LoginResponse login(LoginRequest request) {
+		String email = request.email().trim().toLowerCase();
+		StaffDetails staffDetails = staffDetailsRepository.findByEmail(email)
+				.orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid email or password."));
+		
+		if(!passwordEncoder.matches(request.password(), staffDetails.getPassword())) {
+			throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid email or password.");
+		}
+		
+		Staff staff = staffRepository.findByEmail(email).orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid email or password."));
+		
+		if(! staff.getIsEmployeeActive() || ! staff.getCanLogin()) {
+			throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Staff is not allowed to login");
+		}
+		
+		String role = staff.getRole() != null ? staff.getRole().toUpperCase() : "USER";
+		
+		System.out.println("Login - Staff ID: " + staff.getStaffId());
+	    System.out.println("Login - Original Role: " + staff.getRole());
+	    System.out.println("Login - Role for Token: " + role);
+	    
+	    String token = jwtAuthService.generateToken(staff.getStaffId(), role);
+		
+		Boolean requiredPasswordReset = staffDetails.getRequiredPasswordReset();
+		
+		return new LoginResponse(token, 3600000L, staff.getRole(), staff.getStaffId(), requiredPasswordReset);
+	}
+
+	@Override
+	public List<StaffDetailsDTO> getAllStaff() {
+		List<Staff> allStaff = staffRepository.findAll();
+		return allStaff.stream()
+				.map(StaffDTOBuilder::buildStaffDetailsDTOUsingStaff)
+				.toList();
+	}
+
+	@Override
+	public String getDoctorName(String doctorId) {
+		Optional<Staff> optional = findStaffByStaffId(doctorId);
+		Staff doctor = optional.orElseThrow(() -> new DoctorNotFoundException("No doctor found with ID: "+doctorId));
+		return doctor.getFirstname()+" "+doctor.getLastname();
+	}
+
+	@Override
+	public String getSpecializationByDoctorId(String doctorId) {
+		Optional<Staff> optional = findStaffByStaffId(doctorId);
+		Staff doctor = optional.orElseThrow(() -> new DoctorNotFoundException("No doctor found with ID: "+doctorId));
+		return doctor.getSpecialization().toString();
+	}
+
+	@Override
+	public boolean resetPassword(ResetPasswordRequest request) {
+		String email = request.email();
+		StaffDetails staff = staffDetailsRepository.findByEmail(email).orElseThrow(() -> new StaffNotFoundException("Staff with email: "+email+" not found."));
+		staff.setPassword(passwordEncoder.encode(request.newPassword()));
+		staff.setResetOtp(null);
+		staff.setOtpExpiryTime(null);
+		staff.setRequiredPasswordReset(false);
+		staffDetailsRepository.save(staff);
+		return true;
+	}
+	
+	private Optional<Staff> findStaffByStaffId(String id) {
+		Optional<Staff> optional = staffRepository.findById(id);
+		return optional;
+	}
 }

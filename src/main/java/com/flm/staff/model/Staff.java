@@ -2,13 +2,14 @@ package com.flm.staff.model;
 
 import java.time.LocalDate;
 
+import com.flm.staff.utils.StaffEntityListerner;
+
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EntityListeners;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToOne;
@@ -19,39 +20,45 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @Entity
-@Table(name = "staff")
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
+@EntityListeners(StaffEntityListerner.class)
+@Table(name = "staff")
 public class Staff {
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	@Column(name = "staff_id")
-	private Long staffId;
 	
+	@Id
+	@Column(name = "staff_id", nullable = false, unique = true)
+	private String staffId;
+	
+	@Column(nullable = false)
 	private String firstname;
 	
+	@Column(nullable = false)
 	private String lastname;
 
-	@Column(name = "phone_number")
+	@Column(name = "phone_number", length = 15)
 	private String phoneNumber;
 	
 	@Enumerated(EnumType.STRING)
 	@Column(name = "staff_type")
 	private StaffType staffType;
 	
+	@Column(nullable = false)
 	private String gender;
 	
+	@Column(nullable = false)
 	private String role;
 	
 	@Enumerated(EnumType.STRING)
+	@Column(nullable = false, length = 50)
 	private Specialization specialization;
 	
-	@Column(name = "date_of_joining")
+	@Column(name = "date_of_joining", nullable = false)
 	private LocalDate dateOfJoining;
 	
-	@Column(name = "experience_in_years")
+	@Column(name = "experience_in_years", nullable = false)
 	private Integer experienceInYears;
 	
 	@Column(name = "can_login")

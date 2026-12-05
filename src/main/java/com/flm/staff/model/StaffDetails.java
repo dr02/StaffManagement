@@ -14,11 +14,11 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @Entity
-@Table(name ="staff_details")
 @Data
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
+@Table(name ="staff_details")
 public class StaffDetails {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -40,4 +40,17 @@ public class StaffDetails {
 	@Builder.Default
 	@Column(name = "required_password_reset")
 	private Boolean requiredPasswordReset = Boolean.FALSE;
+
+	public StaffDetails(String email, String password, Boolean resetOtp, LocalTime otpExpiryTime) {
+		super();
+		this.email = email;
+		this.password = password;
+		this.resetOtp = resetOtp;
+		this.otpExpiryTime = otpExpiryTime;
+	}
+
+	public StaffDetails(String email) {
+		super();
+		this.email = email;
+	}
 }

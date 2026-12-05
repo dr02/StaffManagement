@@ -14,6 +14,8 @@ import com.flm.staff.model.StaffDetails;
 
 public class StaffBuilder {
 	private static final PasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
+	
+	// Thread Local to store temporary password for email notification.
 	private static final ThreadLocal<String> threadLocal = new ThreadLocal<String>();
 	
 	public static Staff buildStaffUsingRegisterStaffDTO(RegisterStaffDTO registerStaffDTO) {
@@ -21,7 +23,7 @@ public class StaffBuilder {
 				.firstname(registerStaffDTO.getFirstName())
 				.lastname(registerStaffDTO.getLastName())
 				.phoneNumber(registerStaffDTO.getPhoneNumber())
-				.role((registerStaffDTO.getRole()).toUpperCase())
+				.role(registerStaffDTO.getRole() != null ? registerStaffDTO.getRole().toUpperCase() : null)
 				.staffType(registerStaffDTO.getStaffType())
 				.gender(registerStaffDTO.getGender())
 				.dateOfJoining(registerStaffDTO.getDateOfJoining())
@@ -51,8 +53,16 @@ public class StaffBuilder {
 	}
 	
 	private static String generateTemporaryPassword() {
-		int randomNumber = new SecureRandom().nextInt(1000000);
+		int randomNumber = 100000 + new SecureRandom().nextInt(900000);
 		return String.valueOf(randomNumber);
+	}
+	
+	public static String getPlainPassword() {
+		return threadLocal.get();
+	}
+	
+	public static void clearPlainPassword() {
+		threadLocal.remove();
 	}
 	
 	public static Staff updateStaffUsingRegisterStaffDTO(Staff staff, RegisterStaffDTO registerStaffDTO) {
