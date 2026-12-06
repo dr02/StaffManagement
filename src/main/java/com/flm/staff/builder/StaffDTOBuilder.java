@@ -9,7 +9,7 @@ public class StaffDTOBuilder {
 	
 	public static StaffDetailsDTO buildStaffDetailsDTOUsingStaff(Staff staff) {
 		return StaffDetailsDTO.builder()
-				.staffId(String.valueOf(staff.getStaffId()))
+				.staffId(staff.getStaffId())
 				.firstName(staff.getFirstname())
 				.lastName(staff.getLastname())
 				.phoneNumber(staff.getPhoneNumber())
