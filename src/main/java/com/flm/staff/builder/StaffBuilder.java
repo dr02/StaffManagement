@@ -29,6 +29,7 @@ public class StaffBuilder {
 				.dateOfJoining(registerStaffDTO.getDateOfJoining())
 				.experienceInYears(registerStaffDTO.getExperienceInYears())
 				.specialization(registerStaffDTO.getSpecialization())
+				.email(registerStaffDTO.getEmail())
 				.isEmployeeActive(true)
 				.canLogin(true)
 				.staffDetails(buildStaffDetailsUsingRegisterStaffDTO(registerStaffDTO))
@@ -75,6 +76,7 @@ public class StaffBuilder {
 		staff.setSpecialization(registerStaffDTO.getSpecialization());
 		staff.setDateOfJoining(registerStaffDTO.getDateOfJoining());
 		staff.setExperienceInYears(registerStaffDTO.getExperienceInYears());
+		staff.setEmail(registerStaffDTO.getEmail());
 
 		BeanUtils.copyProperties(registerStaffDTO.getStaffAddressDTO(),staff.getStaffAddress());
 

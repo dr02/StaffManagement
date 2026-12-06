@@ -28,9 +28,11 @@ import com.flm.staff.security.JwtAuthService;
 import com.flm.staff.service.StaffService;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class StaffServiceImpl implements StaffService{
 
 	private final StaffRepository staffRepository;
@@ -45,8 +47,10 @@ public class StaffServiceImpl implements StaffService{
 
 		Staff staff = StaffBuilder.buildStaffUsingRegisterStaffDTO(registerStaffDTO);
 		Staff registeredStaffDetails = staffRepository.save(staff);
+		log.info("Staff registered successfully");
 		
 		if(registeredStaffDetails.getStaffType() == StaffType.DOCTOR || registeredStaffDetails.getSpecialization() == Specialization.RECEPTIONIST) {
+			log.info("Sending notification to registered staff user");
 			sendNotification(registeredStaffDetails);
 		}
 		
@@ -61,11 +65,11 @@ public class StaffServiceImpl implements StaffService{
 		emailReq.setSubject("Welcome to MedSync");
 		
 		try {
-			System.out.println("Use external service to send emails");
-			System.out.println("Email request details to :"+emailReq.getTo()+" with subject:"+emailReq.getSubject());
-			System.out.println("Email Body "+emailReq.getBody());
+			log.info("Use external service to send emails");
+			log.info("Email request details to : {}",emailReq.getTo()," with subject: {}",emailReq.getSubject());
+			log.info("Email Body {}",emailReq.getBody());
 		} catch (Exception e) {
-			System.err.println("Exception: "+e.getMessage());
+			log.error("Sending notification failed: {}", e.getMessage());
 			e.printStackTrace();
 		} finally {
 			StaffBuilder.clearPlainPassword();
@@ -76,7 +80,7 @@ public class StaffServiceImpl implements StaffService{
 	public StaffDetailsDTO updateStaff(String staffId, RegisterStaffDTO registerStaffDTO) {
 		Optional<Staff> optional = findStaffByStaffId(staffId);
 		Staff staff = optional.orElseThrow(() -> new StaffNotFoundException("Staff ID: "+staffId+" not found."));
-		
+		log.info("Staff user found");
 		boolean existsByPhoneNumberAndIdNot = staffRepository.existsByPhoneNumberAndStaffIdNot(registerStaffDTO.getPhoneNumber(), staff.getStaffId());
 		if(existsByPhoneNumberAndIdNot) throw new IllegalArgumentException("Phone Number "+registerStaffDTO.getPhoneNumber()+" is already registered.");
 		
@@ -85,7 +89,7 @@ public class StaffServiceImpl implements StaffService{
 		
 		Staff updatedStaffDetails = StaffBuilder.updateStaffUsingRegisterStaffDTO(staff, registerStaffDTO);
 		Staff updatedStaff = staffRepository.save(updatedStaffDetails);
-		
+		log.info("Staff user is updated successfully");
 		return StaffDTOBuilder.buildStaffDetailsDTOUsingStaff(updatedStaff);
 	}
 
@@ -93,12 +97,14 @@ public class StaffServiceImpl implements StaffService{
 	public StaffDetailsDTO getStaffByStaffId(String staffId) {
 		Optional<Staff> optional = findStaffByStaffId(staffId);
 		Staff staff = optional.orElseThrow(() -> new StaffNotFoundException("Staff ID: "+staffId+" not found."));
+		log.info("Staff user found, and update operation is successful");
 		return StaffDTOBuilder.buildStaffDetailsDTOUsingStaff(staff);
 	}
 
 	@Override
 	public List<StaffDetailsDTO> getStaffByStaffName(String name) {
 		List<Staff> staffList = staffRepository.findStaffByName(name);
+		log.info("Getting staff users by name: {}", name);
 		return staffList
 				.stream()
 				.map(StaffDTOBuilder::buildStaffDetailsDTOUsingStaff)
@@ -113,6 +119,7 @@ public class StaffServiceImpl implements StaffService{
 		staff.setCanLogin(false);
 		Staff updatedStaff = staffRepository.save(staff);
 		String fullName = new StringBuilder().append(updatedStaff.getFirstname()).append(updatedStaff.getLastname()).toString();
+		log.info("deleted staff user");
 		return fullName;
 	}
 
@@ -128,15 +135,15 @@ public class StaffServiceImpl implements StaffService{
 		
 		Staff staff = staffRepository.findByEmail(email).orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid email or password."));
 		
-		if(! staff.getIsEmployeeActive() || ! staff.getCanLogin()) {
+		if(! (staff.getIsEmployeeActive() || staff.getCanLogin()) ) {
 			throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Staff is not allowed to login");
 		}
 		
 		String role = staff.getRole() != null ? staff.getRole().toUpperCase() : "USER";
 		
-		System.out.println("Login - Staff ID: " + staff.getStaffId());
-	    System.out.println("Login - Original Role: " + staff.getRole());
-	    System.out.println("Login - Role for Token: " + role);
+		log.info("Login - Staff ID: {}", staff.getStaffId());
+	    log.info("Login - Original Role: {}", staff.getRole());
+	    log.info("Login - Role for Token: {}",  role);
 	    
 	    String token = jwtAuthService.generateToken(staff.getStaffId(), role);
 		
@@ -148,6 +155,7 @@ public class StaffServiceImpl implements StaffService{
 	@Override
 	public List<StaffDetailsDTO> getAllStaff() {
 		List<Staff> allStaff = staffRepository.findAll();
+		log.info("Returning all staff details from application");
 		return allStaff.stream()
 				.map(StaffDTOBuilder::buildStaffDetailsDTOUsingStaff)
 				.toList();
@@ -156,14 +164,18 @@ public class StaffServiceImpl implements StaffService{
 	@Override
 	public String getDoctorName(String doctorId) {
 		Optional<Staff> optional = findStaffByStaffId(doctorId);
-		Staff doctor = optional.orElseThrow(() -> new DoctorNotFoundException("No doctor found with ID: "+doctorId));
+		Staff doctor = optional.orElseThrow(() -> new StaffNotFoundException("No staff user found with Id: "+doctorId));
+		if(StaffType.NON_DOCTOR.equals(doctor.getStaffType())) throw new DoctorNotFoundException("No doctor found with Id: "+doctorId);
+		log.info("Doctor found");
 		return doctor.getFirstname()+" "+doctor.getLastname();
 	}
 
 	@Override
 	public String getSpecializationByDoctorId(String doctorId) {
 		Optional<Staff> optional = findStaffByStaffId(doctorId);
-		Staff doctor = optional.orElseThrow(() -> new DoctorNotFoundException("No doctor found with ID: "+doctorId));
+		Staff doctor = optional.orElseThrow(() -> new StaffNotFoundException("No staff user found with Id: "+doctorId));
+		if(StaffType.NON_DOCTOR.equals(doctor.getStaffType())) throw new DoctorNotFoundException("No doctor found with Id: "+doctorId);
+		log.info("found doctor's specialization: {}", doctor.getSpecialization());
 		return doctor.getSpecialization().toString();
 	}
 

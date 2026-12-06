@@ -1,15 +1,17 @@
 package com.flm.staff.utils;
 
+import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Component;
 
 import com.flm.staff.dao.StaffRepository;
 
-import lombok.RequiredArgsConstructor;
-
 @Component
-@RequiredArgsConstructor
 public class StaffIdGenerator {
 	private final StaffRepository staffRepository;
+	
+	public StaffIdGenerator(@Lazy StaffRepository staffRepository) {
+		this.staffRepository = staffRepository;
+	}
 
 	public String generateNextStaffId() {
 		String lastStaffId = staffRepository.findLastStaffId();
