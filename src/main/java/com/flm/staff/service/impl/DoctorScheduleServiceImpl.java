@@ -4,7 +4,6 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import java.util.Set;
 
 import org.springframework.stereotype.Service;
 
@@ -14,28 +13,31 @@ import com.flm.staff.model.DoctorSchedule;
 import com.flm.staff.model.Staff;
 import com.flm.staff.model.StaffType;
 import com.flm.staff.service.DoctorScheduleService;
-import com.flm.staff.service.StaffService;
 import com.flm.staff.dao.DoctorScheduleRepository;
 import com.flm.staff.dao.StaffRepository;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class DoctorScheduleServiceImpl implements DoctorScheduleService {
 
 	private final DoctorScheduleRepository doctorScheduleRepository;
 	private final StaffRepository staffRepository;
-	private final StaffService staffService;
 	
 	@Override
 	public String markAvailability(String staffId, List<LocalDate> dates) {
 		
 		if(dates == null || dates.isEmpty()) {
+			log.error("No input date was provided {} for staff {}", dates, staffId);
 			throw new IllegalArgumentException("Please provide at least one date");
 		}
 		
 		Staff staff = staffRepository.findById(staffId).orElseThrow(() -> new StaffNotFoundException("Staff with ID: "+staffId+" not found."));
 		if(!StaffType.DOCTOR.equals(staff.getStaffType())) {
+			log.error("Staff Id {} is not a doctor", staffId);
 			throw new IllegalArgumentException("Staff with ID: "+staffId+" is not a doctor");
 		}
 		
@@ -49,7 +51,10 @@ public class DoctorScheduleServiceImpl implements DoctorScheduleService {
 	        }
 	    }
 	    
-	    if(!invalidDates.isEmpty()) throw new IllegalArgumentException("Cannot mark availability for past dates: " + invalidDates);
+	    if(!invalidDates.isEmpty()) {
+	    	log.error("Past dates were sent {}", invalidDates);
+	    	throw new IllegalArgumentException("Cannot mark availability for past dates: " + invalidDates);
+	    }
 	    
 	 // Remove unavailable entries for these dates (making doctor available)
 	    for (LocalDate date : dates) {
@@ -71,11 +76,13 @@ public class DoctorScheduleServiceImpl implements DoctorScheduleService {
 	public List<LocalDate> markUnavailbility(String staffId, List<LocalDate> dates) {
 		
 		if(dates == null || dates.isEmpty()) {
+			log.error("No input date was provided {} for staff {}", dates, staffId);
 			throw new IllegalArgumentException("Please provide at least one date");
 		}
 		
 		Staff staff = staffRepository.findById(staffId).orElseThrow(() -> new StaffNotFoundException("Staff with ID: "+staffId+" not found."));
 		if(!StaffType.DOCTOR.equals(staff.getStaffType())) {
+			log.error("Staff Id {} is not a doctor", staffId);
 			throw new IllegalArgumentException("Staff with ID: "+staffId+" is not a doctor");
 		}
 		
@@ -112,6 +119,7 @@ public class DoctorScheduleServiceImpl implements DoctorScheduleService {
 		    if (!alreadyMarkedDates.isEmpty()) {
 		        message += " Some dates were already marked unavailable.";
 		    }
+		    log.error(message);
 			throw new DoctorUnavailableException(message);
 		}
 
@@ -134,6 +142,7 @@ public class DoctorScheduleServiceImpl implements DoctorScheduleService {
 	public List<LocalDate> getDoctorUnavailableDates(String doctorId) {
 		Staff staff = staffRepository.findById(doctorId).orElseThrow(() -> new StaffNotFoundException("Staff with ID: "+doctorId+" not found."));
 		if(!StaffType.DOCTOR.equals(staff.getStaffType())) {
+			log.error("Staff Id {} is not a doctor", doctorId);
 			throw new IllegalArgumentException("Staff with ID: "+doctorId+" is not a doctor");
 		}
 		

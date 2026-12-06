@@ -16,33 +16,42 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.flm.staff.service.DoctorScheduleService;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/doctorSchedule")
+@Tag(name = "Doctor Schedule Management", description = "APIs to mark doctor's availability and unavailability, and checking whether doctor is available or not")
 public class DoctorScheduleController {
 	private final DoctorScheduleService doctorScheduleService;
 	
 	@PostMapping("{doctorId}/markUnavailable")
+	@Operation(summary = "For given date(s) mark doctor as unavailable")
+	@ApiResponse(responseCode = "201", description = "Successfully marked as unavailable")
 	public ResponseEntity<List<LocalDate>> markUnavailability(@PathVariable String doctorId, @RequestBody List<LocalDate> dates) {
 		List<LocalDate> unavailableDates = doctorScheduleService.markUnavailbility(doctorId, dates);
 		return ResponseEntity.status(HttpStatus.CREATED).body(unavailableDates);
 	}
 	
 	@DeleteMapping("/markAvailable")
+	@Operation(summary = "Making doctor available at given date(s)")
 	public ResponseEntity<String> markAvailability(@RequestParam String staffId, @RequestBody List<LocalDate> dates) {
 		String result = doctorScheduleService.markAvailability(staffId, dates);
 		return ResponseEntity.ok(result);
 	}
 	
 	@GetMapping("/isDoctorAvailable")
+	@Operation(summary = "Checking doctor's availability at given date")
 	public ResponseEntity<Boolean> checkDoctorAvailabilityOnDate(@RequestParam String staffId, @RequestParam String date) {
 		boolean doctorAvailabilityOnDate = doctorScheduleService.checkDoctorAvailabilityOnDate(staffId, date);
 		return ResponseEntity.ok(doctorAvailabilityOnDate);
 	}
 	
 	@GetMapping("/{doctorId}/unavailable-dates")
+	@Operation(summary = "Returning all future doctor's unavailable dates")
 	public ResponseEntity<List<LocalDate>> getDoctorUnavailableDates(@PathVariable String doctorId) {
 		List<LocalDate> unavailableDates = doctorScheduleService.getDoctorUnavailableDates(doctorId);
 		return ResponseEntity.ok(unavailableDates);

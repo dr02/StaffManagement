@@ -3,6 +3,7 @@ package com.flm.staff.configurations;
 import java.time.LocalDate;
 
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.context.annotation.Profile;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
@@ -17,6 +18,7 @@ import lombok.RequiredArgsConstructor;
 
 @Component
 @RequiredArgsConstructor
+@Profile("!prod")
 public class DataSeeder implements CommandLineRunner {
 
 	private final StaffRepository staffRepository;
@@ -36,7 +38,7 @@ public class DataSeeder implements CommandLineRunner {
 
 			// Create super admin staff
 			Staff superAdmin = Staff.builder().staffId("ADMIN001").firstname("Super").lastname("Admin").gender("Male")
-					.phoneNumber("9999999999").staffType(StaffType.NON_DOCTOR).role("ADMIN")
+					.phoneNumber("9999999999").staffType(StaffType.NON_DOCTOR).role("ADMIN").email("admin@flmhospitals.com")
 					.specialization(Specialization.OTHERS).dateOfJoining(LocalDate.now()).experienceInYears(10)
 					.canLogin(true).isEmployeeActive(true).staffAddress(adminAddress)
 					.staffDetails(adminDetails).build();
@@ -66,7 +68,7 @@ public class DataSeeder implements CommandLineRunner {
 			Staff receptionist = Staff.builder().staffId("REC001").firstname("Front").lastname("Desk").gender("Female")
 					.phoneNumber("9999999998").staffType(StaffType.NON_DOCTOR).role("RECEPTIONIST")
 					.specialization(Specialization.RECEPTIONIST).dateOfJoining(LocalDate.now()).experienceInYears(2)
-					.canLogin(true).isEmployeeActive(true)
+					.canLogin(true).isEmployeeActive(true).email("receptionist@flmhospitals.com")
 					.staffAddress(receptionistAddress).staffDetails(receptionistDetails).build();
 
 			staffRepository.save(receptionist);

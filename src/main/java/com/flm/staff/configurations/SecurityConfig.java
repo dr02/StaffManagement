@@ -25,6 +25,7 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class SecurityConfig {
 	private final JwtAuthenticationFilter authenticationFilter;
+	
 	@Bean
 	public PasswordEncoder getPasswordEncoder() {
 		return new BCryptPasswordEncoder();
@@ -37,10 +38,17 @@ public class SecurityConfig {
 		.csrf(AbstractHttpConfigurer::disable)
 		.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
 		.authorizeHttpRequests(auth -> auth
-				.requestMatchers("/staff/auth/login", "/staff/forgot-password", 
-						"/staff/reset-password", "/staff/getDoctorName/**", 
-						"/staff/getSpecialization/**", "/doctorSchedule/**")
-				.permitAll().anyRequest().authenticated());
+				.requestMatchers("/staff/auth/login", 
+						"/staff/forgot-password", 
+						"/staff/reset-password", 
+						"/staff/getDoctorName/**", 
+						"/staff/getSpecialization/**", 
+						"/doctorSchedule/**",
+						"/v3/api-docs/**",
+		                "/swagger-ui/**",
+		                "/swagger-ui.html")
+				.permitAll()
+				.anyRequest().authenticated());
 		http.addFilterBefore(authenticationFilter, UsernamePasswordAuthenticationFilter.class);
 		return http.build();
 	}

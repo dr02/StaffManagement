@@ -27,4 +27,14 @@ public class StaffAddress {
 	private String state;
 	private String country;
 	private String pincode;
+	
+	public StaffAddress(String landmark, String city, String state, String country, String pincode) {
+		super();
+		this.landmark = landmark;
+		this.city = city;
+		this.state = state;
+		this.country = country;
+		this.pincode = pincode;
+	}
+	
 }

@@ -10,6 +10,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.EntityListeners;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToOne;
@@ -50,9 +51,11 @@ public class Staff {
 	
 	@Column(nullable = false)
 	private String role;
+
+	private String email;
 	
 	@Enumerated(EnumType.STRING)
-	@Column(nullable = false, length = 50)
+	@Column(nullable = false, length = 100)
 	private Specialization specialization;
 	
 	@Column(name = "date_of_joining", nullable = false)
@@ -71,7 +74,7 @@ public class Staff {
 	@JoinColumn(name = "staff_details_id")
 	private StaffDetails staffDetails;
 	
-	@OneToOne(cascade = CascadeType.ALL)
+	@OneToOne(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
 	@JoinColumn(name = "staff_address_id")
 	private StaffAddress staffAddress;
 	

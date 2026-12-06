@@ -11,6 +11,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
@@ -20,10 +21,10 @@ public class JwtAuthService {
 	@Value("${jwt.secret}")
     private String secretKeyBase64;
 
-    @Value("${jwt.expiration}")
+    @Value("${jwt.expiration-ms}")
     private long jwtExpiration;
 
-    public String extractUsername(String token) {
+    public String extractSubject(String token) {
         return extractClaim(token, Claims::getSubject);
     }
     
@@ -60,9 +61,18 @@ public class JwtAuthService {
                 .signWith(getSignInKey())
                 .compact();
     }
+    
+    public boolean isTokenValid(String token) {
+    	try {
+    		Claims allClaims = extractAllClaims(token);
+    		return !allClaims.getExpiration().before(new Date());
+    	} catch (JwtException | IllegalArgumentException e) {
+    		return false;
+    	}
+    }
 
     public boolean isTokenValid(String token, String username) {
-        final String usernameFromToken = extractUsername(token);
+        final String usernameFromToken = extractSubject(token);
         return (usernameFromToken.equals(username)) && !isTokenExpired(token);
     }
 
