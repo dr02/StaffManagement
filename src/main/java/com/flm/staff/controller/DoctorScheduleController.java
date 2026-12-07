@@ -23,7 +23,7 @@ import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/doctorSchedule")
+@RequestMapping("/doctor-schedule")
 @Tag(name = "Doctor Schedule Management", description = "APIs to mark doctor's availability and unavailability, and checking whether doctor is available or not")
 public class DoctorScheduleController {
 	private final DoctorScheduleService doctorScheduleService;

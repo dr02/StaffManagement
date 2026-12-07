@@ -1,0 +1,335 @@
+2026-12-07T19:26:46.647+05:30  INFO 6612 --- [StaffManagement] [restartedMain] c.flm.staff.StaffManagementApplication   : Starting StaffManagementApplication using Java 26.0.2.1 with PID 6612 (D:\Studies\Projects\MedSync\StaffManagement\target\classes started by LENOVO in D:\Studies\Projects\MedSync\StaffManagement)
+2026-12-07T19:26:46.653+05:30 DEBUG 6612 --- [StaffManagement] [restartedMain] c.flm.staff.StaffManagementApplication   : Running with Spring Boot v4.1.1, Spring v7.0.9
+2026-12-07T19:26:46.653+05:30  INFO 6612 --- [StaffManagement] [restartedMain] c.flm.staff.StaffManagementApplication   : The following 1 profile is active: "dev"
+2026-12-07T19:26:46.679+05:30  INFO 6612 --- [StaffManagement] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-12-07T19:26:46.680+05:30  INFO 6612 --- [StaffManagement] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-12-07T19:26:47.339+05:30  INFO 6612 --- [StaffManagement] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-07T19:26:47.450+05:30  INFO 6612 --- [StaffManagement] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 104 ms. Found 4 JPA repository interfaces.
+2026-12-07T19:26:47.653+05:30  INFO 6612 --- [StaffManagement] [restartedMain] o.s.cloud.context.scope.GenericScope     : BeanFactory id=0132763e-a076-37d9-9290-5bc3f8492948
+2026-12-07T19:26:48.044+05:30  INFO 6612 --- [StaffManagement] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8085 (http)
+2026-12-07T19:26:48.054+05:30  INFO 6612 --- [StaffManagement] [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-07T19:26:48.054+05:30  INFO 6612 --- [StaffManagement] [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.24]
+2026-12-07T19:26:48.104+05:30  INFO 6612 --- [StaffManagement] [restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1424 ms
+2026-12-07T19:26:48.142+05:30 DEBUG 6612 --- [StaffManagement] [restartedMain] c.f.s.security.JwtAuthenticationFilter   : Filter 'jwtAuthenticationFilter' configured for use
+2026-12-07T19:26:48.242+05:30  INFO 6612 --- [StaffManagement] [restartedMain] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-07T19:26:48.281+05:30  INFO 6612 --- [StaffManagement] [restartedMain] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
+2026-12-07T19:26:48.592+05:30  INFO 6612 --- [StaffManagement] [restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-07T19:26:48.618+05:30  INFO 6612 --- [StaffManagement] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-07T19:26:48.870+05:30  INFO 6612 --- [StaffManagement] [restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@70ed2a3f
+2026-12-07T19:26:48.871+05:30  INFO 6612 --- [StaffManagement] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-07T19:26:48.933+05:30  INFO 6612 --- [StaffManagement] [restartedMain] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/hospital_management]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.45
+	Default catalog/schema: hospital_management/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-07T19:26:49.668+05:30  INFO 6612 --- [StaffManagement] [restartedMain] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-07T19:26:49.749+05:30  INFO 6612 --- [StaffManagement] [restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-07T19:26:49.808+05:30  INFO 6612 --- [StaffManagement] [restartedMain] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-07T19:26:50.664+05:30  WARN 6612 --- [StaffManagement] [restartedMain] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-07T19:26:50.765+05:30  INFO 6612 --- [StaffManagement] [restartedMain] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2026-12-07T19:26:51.260+05:30  INFO 6612 --- [StaffManagement] [restartedMain] DiscoveryClientOptionalArgsConfiguration : Eureka HTTP Client uses RestClient.
+2026-12-07T19:26:51.289+05:30  WARN 6612 --- [StaffManagement] [restartedMain] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-12-07T19:26:51.340+05:30  INFO 6612 --- [StaffManagement] [restartedMain] o.s.c.n.eureka.InstanceInfoFactory       : Setting initial instance status as: STARTING
+2026-12-07T19:26:51.359+05:30  INFO 6612 --- [StaffManagement] [restartedMain] com.netflix.discovery.DiscoveryClient    : Initializing Eureka in region us-east-1
+2026-12-07T19:26:51.362+05:30  INFO 6612 --- [StaffManagement] [restartedMain] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-12-07T19:26:51.368+05:30  INFO 6612 --- [StaffManagement] [restartedMain] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-12-07T19:26:51.368+05:30  INFO 6612 --- [StaffManagement] [restartedMain] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-12-07T19:26:51.368+05:30  INFO 6612 --- [StaffManagement] [restartedMain] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-12-07T19:26:51.368+05:30  INFO 6612 --- [StaffManagement] [restartedMain] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-12-07T19:26:51.368+05:30  INFO 6612 --- [StaffManagement] [restartedMain] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-12-07T19:26:51.368+05:30  INFO 6612 --- [StaffManagement] [restartedMain] com.netflix.discovery.DiscoveryClient    : Application version is -1: true
+2026-12-07T19:26:51.368+05:30  INFO 6612 --- [StaffManagement] [restartedMain] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-12-07T19:26:51.642+05:30  INFO 6612 --- [StaffManagement] [restartedMain] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2026-12-07T19:26:51.644+05:30  INFO 6612 --- [StaffManagement] [restartedMain] com.netflix.discovery.DiscoveryClient    : Starting heartbeat executor: renew interval is: 30
+2026-12-07T19:26:51.645+05:30  INFO 6612 --- [StaffManagement] [restartedMain] c.n.discovery.InstanceInfoReplicator     : InstanceInfoReplicator onDemand update allowed rate per min is 4
+2026-12-07T19:26:51.647+05:30  INFO 6612 --- [StaffManagement] [restartedMain] com.netflix.discovery.DiscoveryClient    : Discovery Client initialized at timestamp 1796651811646 with initial instances count: 1
+2026-12-07T19:26:51.650+05:30  INFO 6612 --- [StaffManagement] [restartedMain] o.s.c.n.e.s.EurekaServiceRegistry        : Registering application STAFFMANAGEMENT with eureka with status UP
+2026-12-07T19:26:51.650+05:30  INFO 6612 --- [StaffManagement] [restartedMain] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1796651811650, current=UP, previous=STARTING]
+2026-12-07T19:26:51.652+05:30  INFO 6612 --- [StaffManagement] [DiscoveryClient-InstanceInfoReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_STAFFMANAGEMENT/DR:StaffManagement:9f5756c59c2a5dddc32c2b880e6a613b: registering service...
+2026-12-07T19:26:51.667+05:30  INFO 6612 --- [StaffManagement] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8085 (http) with context path '/'
+2026-12-07T19:26:51.668+05:30  INFO 6612 --- [StaffManagement] [restartedMain] .s.c.n.e.s.EurekaAutoServiceRegistration : Updating port to 8085
+2026-12-07T19:26:51.680+05:30  INFO 6612 --- [StaffManagement] [restartedMain] c.flm.staff.StaffManagementApplication   : Started StaffManagementApplication in 5.304 seconds (process running for 5.735)
+2026-12-07T19:26:51.688+05:30  INFO 6612 --- [StaffManagement] [DiscoveryClient-InstanceInfoReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_STAFFMANAGEMENT/DR:StaffManagement:9f5756c59c2a5dddc32c2b880e6a613b - registration status: 204
+2026-12-07T19:28:40.851+05:30  INFO 6612 --- [StaffManagement] [http-nio-8085-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-07T19:28:40.851+05:30  INFO 6612 --- [StaffManagement] [http-nio-8085-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-07T19:28:40.851+05:30  INFO 6612 --- [StaffManagement] [http-nio-8085-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2026-12-07T19:29:40.132+05:30  INFO 6612 --- [StaffManagement] [http-nio-8085-exec-3] c.f.staff.service.impl.StaffServiceImpl  : Login - Staff ID: ADMIN001
+2026-12-07T19:29:40.132+05:30  INFO 6612 --- [StaffManagement] [http-nio-8085-exec-3] c.f.staff.service.impl.StaffServiceImpl  : Login - Original Role: ADMIN
+2026-12-07T19:29:40.132+05:30  INFO 6612 --- [StaffManagement] [http-nio-8085-exec-3] c.f.staff.service.impl.StaffServiceImpl  : Login - Role for Token: ADMIN
+2026-12-07T19:30:07.696+05:30 DEBUG 6612 --- [StaffManagement] [http-nio-8085-exec-2] c.f.s.security.JwtAuthenticationFilter   : JWT Filter - Subject and Role: ADMIN001 ADMIN
+2026-12-07T19:30:07.696+05:30 DEBUG 6612 --- [StaffManagement] [http-nio-8085-exec-2] c.f.s.security.JwtAuthenticationFilter   : JWT Filter - Normalized Role: ADMIN
+2026-12-07T19:30:07.696+05:30 DEBUG 6612 --- [StaffManagement] [http-nio-8085-exec-2] c.f.s.security.JwtAuthenticationFilter   : JWT Filter - Authority: ROLE_ADMIN
+2026-12-07T19:30:07.699+05:30 DEBUG 6612 --- [StaffManagement] [http-nio-8085-exec-2] c.f.s.security.JwtAuthenticationFilter   : JWT Filter - Authentication set with authorities: 
+2026-12-07T19:30:07.721+05:30 ERROR 6612 --- [StaffManagement] [http-nio-8085-exec-2] f.s.e.StaffServiceGlobalExceptionHandler : Staff not found: 
+
+com.flm.staff.exception.StaffNotFoundException: Staff ID: 1 not found.
+	at com.flm.staff.service.impl.StaffServiceImpl.lambda$1(StaffServiceImpl.java:99) ~[classes/:na]
+	at java.base/java.util.Optional.orElseThrow(Optional.java:407) ~[na:na]
+	at com.flm.staff.service.impl.StaffServiceImpl.getStaffByStaffId(StaffServiceImpl.java:99) ~[classes/:na]
+	at com.flm.staff.controller.StaffController.getStaffByStaffId(StaffController.java:114) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[na:na]
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:252) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:184) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117) ~[spring-webmvc-7.0.9.jar:7.0.9]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:934) ~[spring-webmvc-7.0.9.jar:7.0.9]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:853) ~[spring-webmvc-7.0.9.jar:7.0.9]
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:86) ~[spring-webmvc-7.0.9.jar:7.0.9]
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963) ~[spring-webmvc-7.0.9.jar:7.0.9]
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866) ~[spring-webmvc-7.0.9.jar:7.0.9]
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1000) ~[spring-webmvc-7.0.9.jar:7.0.9]
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:892) ~[spring-webmvc-7.0.9.jar:7.0.9]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:622) ~[tomcat-embed-core-11.0.24.jar:6.1]
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:874) ~[spring-webmvc-7.0.9.jar:7.0.9]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710) ~[tomcat-embed-core-11.0.24.jar:6.1]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:132) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:59) ~[tomcat-embed-websocket-11.0.24.jar:11.0.24]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:110) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$2(FilterChainProxy.java:235) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:376) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:101) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:126) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:120) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:132) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:86) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:181) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at com.flm.staff.security.JwtAuthenticationFilter.doFilterInternal(JwtAuthenticationFilter.java:67) ~[classes/:na]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:110) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:96) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:237) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:195) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.web.filter.ServletRequestPathFilter.doFilter(ServletRequestPathFilter.java:52) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.security.config.annotation.web.configuration.WebSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebSecurityConfiguration.java:317) ~[spring-security-config-7.1.1.jar:7.1.1]
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:355) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:272) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:165) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:77) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:535) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:86) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:71) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:347) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:406) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:71) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1307) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:2036) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:74) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:949) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:483) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at java.base/java.lang.Thread.run(Thread.java:1516) ~[na:na]
+
+2026-12-07T19:30:07.737+05:30  WARN 6612 --- [StaffManagement] [http-nio-8085-exec-2] .m.m.a.ExceptionHandlerExceptionResolver : Resolved [com.flm.staff.exception.StaffNotFoundException: Staff ID: 1 not found.]
+2026-12-07T19:30:51.848+05:30 DEBUG 6612 --- [StaffManagement] [http-nio-8085-exec-7] c.f.s.security.JwtAuthenticationFilter   : JWT Filter - Subject and Role: ADMIN001 ADMIN
+2026-12-07T19:30:51.848+05:30 DEBUG 6612 --- [StaffManagement] [http-nio-8085-exec-7] c.f.s.security.JwtAuthenticationFilter   : JWT Filter - Normalized Role: ADMIN
+2026-12-07T19:30:51.848+05:30 DEBUG 6612 --- [StaffManagement] [http-nio-8085-exec-7] c.f.s.security.JwtAuthenticationFilter   : JWT Filter - Authority: ROLE_ADMIN
+2026-12-07T19:30:51.848+05:30 DEBUG 6612 --- [StaffManagement] [http-nio-8085-exec-7] c.f.s.security.JwtAuthenticationFilter   : JWT Filter - Authentication set with authorities: 
+2026-12-07T19:30:51.852+05:30 ERROR 6612 --- [StaffManagement] [http-nio-8085-exec-7] f.s.e.StaffServiceGlobalExceptionHandler : Staff not found: 
+
+com.flm.staff.exception.StaffNotFoundException: Staff ID: 1 not found.
+	at com.flm.staff.service.impl.StaffServiceImpl.lambda$1(StaffServiceImpl.java:99) ~[classes/:na]
+	at java.base/java.util.Optional.orElseThrow(Optional.java:407) ~[na:na]
+	at com.flm.staff.service.impl.StaffServiceImpl.getStaffByStaffId(StaffServiceImpl.java:99) ~[classes/:na]
+	at com.flm.staff.controller.StaffController.getStaffByStaffId(StaffController.java:114) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[na:na]
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:252) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:184) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117) ~[spring-webmvc-7.0.9.jar:7.0.9]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:934) ~[spring-webmvc-7.0.9.jar:7.0.9]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:853) ~[spring-webmvc-7.0.9.jar:7.0.9]
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:86) ~[spring-webmvc-7.0.9.jar:7.0.9]
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963) ~[spring-webmvc-7.0.9.jar:7.0.9]
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866) ~[spring-webmvc-7.0.9.jar:7.0.9]
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1000) ~[spring-webmvc-7.0.9.jar:7.0.9]
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:892) ~[spring-webmvc-7.0.9.jar:7.0.9]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:622) ~[tomcat-embed-core-11.0.24.jar:6.1]
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:874) ~[spring-webmvc-7.0.9.jar:7.0.9]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710) ~[tomcat-embed-core-11.0.24.jar:6.1]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:132) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:59) ~[tomcat-embed-websocket-11.0.24.jar:11.0.24]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:110) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$2(FilterChainProxy.java:235) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:376) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:101) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:126) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:120) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:132) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:86) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:181) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at com.flm.staff.security.JwtAuthenticationFilter.doFilterInternal(JwtAuthenticationFilter.java:67) ~[classes/:na]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:110) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:96) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:237) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:195) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.web.filter.ServletRequestPathFilter.doFilter(ServletRequestPathFilter.java:52) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.security.config.annotation.web.configuration.WebSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebSecurityConfiguration.java:317) ~[spring-security-config-7.1.1.jar:7.1.1]
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:355) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:272) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:165) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:77) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:535) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:86) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:71) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:347) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:406) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:71) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1307) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:2036) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:74) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:949) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:483) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at java.base/java.lang.Thread.run(Thread.java:1516) ~[na:na]
+
+2026-12-07T19:30:51.852+05:30  WARN 6612 --- [StaffManagement] [http-nio-8085-exec-7] .m.m.a.ExceptionHandlerExceptionResolver : Resolved [com.flm.staff.exception.StaffNotFoundException: Staff ID: 1 not found.]
+2026-12-07T19:31:07.442+05:30 DEBUG 6612 --- [StaffManagement] [http-nio-8085-exec-4] c.f.s.security.JwtAuthenticationFilter   : JWT Filter - Subject and Role: ADMIN001 ADMIN
+2026-12-07T19:31:07.442+05:30 DEBUG 6612 --- [StaffManagement] [http-nio-8085-exec-4] c.f.s.security.JwtAuthenticationFilter   : JWT Filter - Normalized Role: ADMIN
+2026-12-07T19:31:07.442+05:30 DEBUG 6612 --- [StaffManagement] [http-nio-8085-exec-4] c.f.s.security.JwtAuthenticationFilter   : JWT Filter - Authority: ROLE_ADMIN
+2026-12-07T19:31:07.442+05:30 DEBUG 6612 --- [StaffManagement] [http-nio-8085-exec-4] c.f.s.security.JwtAuthenticationFilter   : JWT Filter - Authentication set with authorities: 
+2026-12-07T19:31:07.452+05:30  INFO 6612 --- [StaffManagement] [http-nio-8085-exec-4] c.f.staff.service.impl.StaffServiceImpl  : Staff user found, and update operation is successful
+2026-12-07T19:31:13.802+05:30 DEBUG 6612 --- [StaffManagement] [http-nio-8085-exec-8] c.f.s.security.JwtAuthenticationFilter   : JWT Filter - Subject and Role: ADMIN001 ADMIN
+2026-12-07T19:31:13.802+05:30 DEBUG 6612 --- [StaffManagement] [http-nio-8085-exec-8] c.f.s.security.JwtAuthenticationFilter   : JWT Filter - Normalized Role: ADMIN
+2026-12-07T19:31:13.802+05:30 DEBUG 6612 --- [StaffManagement] [http-nio-8085-exec-8] c.f.s.security.JwtAuthenticationFilter   : JWT Filter - Authority: ROLE_ADMIN
+2026-12-07T19:31:13.802+05:30 DEBUG 6612 --- [StaffManagement] [http-nio-8085-exec-8] c.f.s.security.JwtAuthenticationFilter   : JWT Filter - Authentication set with authorities: 
+2026-12-07T19:31:13.812+05:30  INFO 6612 --- [StaffManagement] [http-nio-8085-exec-8] c.f.staff.service.impl.StaffServiceImpl  : Staff user found, and update operation is successful
+2026-12-07T19:31:21.332+05:30 DEBUG 6612 --- [StaffManagement] [http-nio-8085-exec-10] c.f.s.security.JwtAuthenticationFilter   : JWT Filter - Subject and Role: ADMIN001 ADMIN
+2026-12-07T19:31:21.332+05:30 DEBUG 6612 --- [StaffManagement] [http-nio-8085-exec-10] c.f.s.security.JwtAuthenticationFilter   : JWT Filter - Normalized Role: ADMIN
+2026-12-07T19:31:21.332+05:30 DEBUG 6612 --- [StaffManagement] [http-nio-8085-exec-10] c.f.s.security.JwtAuthenticationFilter   : JWT Filter - Authority: ROLE_ADMIN
+2026-12-07T19:31:21.332+05:30 DEBUG 6612 --- [StaffManagement] [http-nio-8085-exec-10] c.f.s.security.JwtAuthenticationFilter   : JWT Filter - Authentication set with authorities: 
+2026-12-07T19:31:21.342+05:30  INFO 6612 --- [StaffManagement] [http-nio-8085-exec-10] c.f.staff.service.impl.StaffServiceImpl  : Staff user found, and update operation is successful
+2026-12-07T19:31:51.376+05:30  INFO 6612 --- [StaffManagement] [AsyncResolver-bootstrap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-12-07T19:32:18.567+05:30 DEBUG 6612 --- [StaffManagement] [http-nio-8085-exec-9] c.f.s.security.JwtAuthenticationFilter   : JWT Filter - Subject and Role: ADMIN001 ADMIN
+2026-12-07T19:32:18.567+05:30 DEBUG 6612 --- [StaffManagement] [http-nio-8085-exec-9] c.f.s.security.JwtAuthenticationFilter   : JWT Filter - Normalized Role: ADMIN
+2026-12-07T19:32:18.567+05:30 DEBUG 6612 --- [StaffManagement] [http-nio-8085-exec-9] c.f.s.security.JwtAuthenticationFilter   : JWT Filter - Authority: ROLE_ADMIN
+2026-12-07T19:32:18.567+05:30 DEBUG 6612 --- [StaffManagement] [http-nio-8085-exec-9] c.f.s.security.JwtAuthenticationFilter   : JWT Filter - Authentication set with authorities: 
+2026-12-07T19:32:18.748+05:30  INFO 6612 --- [StaffManagement] [http-nio-8085-exec-9] c.f.staff.service.impl.StaffServiceImpl  : Staff registered successfully
+2026-12-07T19:32:18.748+05:30  INFO 6612 --- [StaffManagement] [http-nio-8085-exec-9] c.f.staff.service.impl.StaffServiceImpl  : Sending notification to registered staff user
+2026-12-07T19:32:18.752+05:30  INFO 6612 --- [StaffManagement] [http-nio-8085-exec-9] c.f.staff.service.impl.StaffServiceImpl  : Use external service to send emails
+2026-12-07T19:32:18.752+05:30  INFO 6612 --- [StaffManagement] [http-nio-8085-exec-9] c.f.staff.service.impl.StaffServiceImpl  : Email request details to : vikram.nair@medsync.com
+2026-12-07T19:32:18.752+05:30  INFO 6612 --- [StaffManagement] [http-nio-8085-exec-9] c.f.staff.service.impl.StaffServiceImpl  : Email Body <h1>Registered Successfully!</h1><p><strong>Temporary Password: </strong>417889</p>
+2026-12-07T19:32:35.297+05:30 DEBUG 6612 --- [StaffManagement] [http-nio-8085-exec-6] c.f.s.security.JwtAuthenticationFilter   : JWT Filter - Subject and Role: ADMIN001 ADMIN
+2026-12-07T19:32:35.297+05:30 DEBUG 6612 --- [StaffManagement] [http-nio-8085-exec-6] c.f.s.security.JwtAuthenticationFilter   : JWT Filter - Normalized Role: ADMIN
+2026-12-07T19:32:35.297+05:30 DEBUG 6612 --- [StaffManagement] [http-nio-8085-exec-6] c.f.s.security.JwtAuthenticationFilter   : JWT Filter - Authority: ROLE_ADMIN
+2026-12-07T19:32:35.297+05:30 DEBUG 6612 --- [StaffManagement] [http-nio-8085-exec-6] c.f.s.security.JwtAuthenticationFilter   : JWT Filter - Authentication set with authorities: 
+2026-12-07T19:32:35.302+05:30  INFO 6612 --- [StaffManagement] [http-nio-8085-exec-6] c.f.staff.service.impl.StaffServiceImpl  : Staff user found, and update operation is successful
+2026-12-07T19:36:51.390+05:30  INFO 6612 --- [StaffManagement] [AsyncResolver-bootstrap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-12-07T19:41:51.401+05:30  INFO 6612 --- [StaffManagement] [AsyncResolver-bootstrap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-12-07T19:46:31.820+05:30 DEBUG 6612 --- [StaffManagement] [http-nio-8085-exec-3] c.f.s.security.JwtAuthenticationFilter   : JWT Filter - Subject and Role: ADMIN001 ADMIN
+2026-12-07T19:46:31.820+05:30 DEBUG 6612 --- [StaffManagement] [http-nio-8085-exec-3] c.f.s.security.JwtAuthenticationFilter   : JWT Filter - Normalized Role: ADMIN
+2026-12-07T19:46:31.820+05:30 DEBUG 6612 --- [StaffManagement] [http-nio-8085-exec-3] c.f.s.security.JwtAuthenticationFilter   : JWT Filter - Authority: ROLE_ADMIN
+2026-12-07T19:46:31.820+05:30 DEBUG 6612 --- [StaffManagement] [http-nio-8085-exec-3] c.f.s.security.JwtAuthenticationFilter   : JWT Filter - Authentication set with authorities: 
+2026-12-07T19:46:31.825+05:30  INFO 6612 --- [StaffManagement] [http-nio-8085-exec-3] c.f.staff.service.impl.StaffServiceImpl  : Staff user found, and update operation is successful
+2026-12-07T19:46:37.166+05:30 DEBUG 6612 --- [StaffManagement] [http-nio-8085-exec-2] c.f.s.security.JwtAuthenticationFilter   : JWT Filter - Subject and Role: ADMIN001 ADMIN
+2026-12-07T19:46:37.166+05:30 DEBUG 6612 --- [StaffManagement] [http-nio-8085-exec-2] c.f.s.security.JwtAuthenticationFilter   : JWT Filter - Normalized Role: ADMIN
+2026-12-07T19:46:37.166+05:30 DEBUG 6612 --- [StaffManagement] [http-nio-8085-exec-2] c.f.s.security.JwtAuthenticationFilter   : JWT Filter - Authority: ROLE_ADMIN
+2026-12-07T19:46:37.166+05:30 DEBUG 6612 --- [StaffManagement] [http-nio-8085-exec-2] c.f.s.security.JwtAuthenticationFilter   : JWT Filter - Authentication set with authorities: 
+2026-12-07T19:46:37.166+05:30  INFO 6612 --- [StaffManagement] [http-nio-8085-exec-2] c.f.staff.service.impl.StaffServiceImpl  : Staff user found, and update operation is successful
+2026-12-07T19:46:51.405+05:30  INFO 6612 --- [StaffManagement] [AsyncResolver-bootstrap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-12-07T19:51:39.692+05:30  INFO 6612 --- [StaffManagement] [RMI TCP Connection(29)-192.168.0.213] inMXBeanRegistrar$SpringApplicationAdmin : Application shutdown requested.
+2026-12-07T19:51:39.694+05:30  INFO 6612 --- [StaffManagement] [RMI TCP Connection(29)-192.168.0.213] o.s.c.n.e.s.EurekaServiceRegistry        : Unregistering application STAFFMANAGEMENT with eureka with status DOWN
+2026-12-07T19:51:39.694+05:30  INFO 6612 --- [StaffManagement] [RMI TCP Connection(29)-192.168.0.213] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1796653299694, current=DOWN, previous=UP]
+2026-12-07T19:51:39.694+05:30  INFO 6612 --- [StaffManagement] [DiscoveryClient-InstanceInfoReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_STAFFMANAGEMENT/DR:StaffManagement:9f5756c59c2a5dddc32c2b880e6a613b: registering service...
+2026-12-07T19:51:39.698+05:30  INFO 6612 --- [StaffManagement] [RMI TCP Connection(29)-192.168.0.213] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-07T19:51:39.700+05:30  INFO 6612 --- [StaffManagement] [DiscoveryClient-InstanceInfoReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_STAFFMANAGEMENT/DR:StaffManagement:9f5756c59c2a5dddc32c2b880e6a613b - registration status: 204
+2026-12-07T19:51:39.704+05:30  INFO 6612 --- [StaffManagement] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-12-07T19:51:39.713+05:30  INFO 6612 --- [StaffManagement] [RMI TCP Connection(29)-192.168.0.213] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-07T19:51:39.719+05:30  INFO 6612 --- [StaffManagement] [RMI TCP Connection(29)-192.168.0.213] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-12-07T19:51:39.723+05:30  INFO 6612 --- [StaffManagement] [RMI TCP Connection(29)-192.168.0.213] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-12-07T19:51:39.723+05:30  INFO 6612 --- [StaffManagement] [RMI TCP Connection(29)-192.168.0.213] com.netflix.discovery.DiscoveryClient    : Shutting down DiscoveryClient ...
+2026-12-07T19:51:42.725+05:30  INFO 6612 --- [StaffManagement] [RMI TCP Connection(29)-192.168.0.213] com.netflix.discovery.DiscoveryClient    : Unregistering ...
+2026-12-07T19:51:42.740+05:30  WARN 6612 --- [StaffManagement] [RMI TCP Connection(29)-192.168.0.213] .s.c.a.CommonAnnotationBeanPostProcessor : Destroy method on bean with name 'scopedTarget.eurekaClient' threw an exception: java.lang.Error: Trampoline must not be defined by the bootstrap classloader
