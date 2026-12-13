@@ -3,6 +3,8 @@ package com.flm.staff.service.impl;
 import java.util.List;
 import java.util.Optional;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -153,12 +155,10 @@ public class StaffServiceImpl implements StaffService{
 	}
 
 	@Override
-	public List<StaffDetailsDTO> getAllStaff() {
-		List<Staff> allStaff = staffRepository.findAll();
+	public Page<StaffDetailsDTO> getAllStaff(Pageable pageable) {
+		Page<Staff> allStaff = staffRepository.findAll(pageable);
 		log.info("Returning all staff details from application");
-		return allStaff.stream()
-				.map(StaffDTOBuilder::buildStaffDetailsDTOUsingStaff)
-				.toList();
+		return allStaff.map(StaffDTOBuilder::buildStaffDetailsDTOUsingStaff);
 	}
 
 	@Override

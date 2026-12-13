@@ -130,9 +130,9 @@ public class DoctorScheduleServiceImpl implements DoctorScheduleService {
 
 	@Override
 	public boolean checkDoctorAvailabilityOnDate(String staffId, String date) {
-		
+		log.info("Checking doctor availability {} {}", staffId, date);
 		Staff staff = staffRepository.findById(staffId).orElseThrow(() -> new StaffNotFoundException("Staff with ID: "+staffId+" not found."));
-		
+		log.info("Staff {}", staff);
 		if(!StaffType.NON_DOCTOR.equals(staff.getStaffType())) throw new IllegalArgumentException("Staff with ID: "+staffId+"is not a doctor.");
 		
 		return !doctorScheduleRepository.existsByStaffAndUnavailableDate(staff, LocalDate.parse(date));
