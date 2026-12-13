@@ -43,9 +43,9 @@ public class DoctorScheduleController {
 		return ResponseEntity.ok(result);
 	}
 	
-	@GetMapping("/is-doctor-available")
+	@GetMapping("/is-doctor-available/{id}")
 	@Operation(summary = "Checking doctor's availability at given date")
-	public ResponseEntity<Boolean> checkDoctorAvailabilityOnDate(@RequestParam String staffId, @RequestParam String date) {
+	public ResponseEntity<Boolean> checkDoctorAvailabilityOnDate(@PathVariable(name ="id") String staffId, @RequestParam String date) {
 		boolean doctorAvailabilityOnDate = doctorScheduleService.checkDoctorAvailabilityOnDate(staffId, date);
 		return ResponseEntity.ok(doctorAvailabilityOnDate);
 	}
