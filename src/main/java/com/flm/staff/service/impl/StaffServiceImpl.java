@@ -8,6 +8,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import com.flm.staff.builder.StaffBuilder;
@@ -43,6 +44,7 @@ public class StaffServiceImpl implements StaffService{
 	private final JwtAuthService jwtAuthService;
 	
 	@Override
+	@Transactional
 	public StaffDetailsDTO registerStaff(RegisterStaffDTO registerStaffDTO) {
 		if(staffRepository.findByEmail(registerStaffDTO.getEmail()).isPresent()) throw new IllegalArgumentException("Email: "+registerStaffDTO.getEmail()+" is already registered.");
 		if(staffRepository.findByPhoneNumber(registerStaffDTO.getPhoneNumber()).isPresent()) throw new IllegalArgumentException("Phone Number: "+registerStaffDTO.getPhoneNumber()+" is already registered.");
@@ -79,6 +81,7 @@ public class StaffServiceImpl implements StaffService{
 	}
 
 	@Override
+	@Transactional
 	public StaffDetailsDTO updateStaff(String staffId, RegisterStaffDTO registerStaffDTO) {
 		Optional<Staff> optional = findStaffByStaffId(staffId);
 		Staff staff = optional.orElseThrow(() -> new StaffNotFoundException("Staff ID: "+staffId+" not found."));
@@ -114,6 +117,7 @@ public class StaffServiceImpl implements StaffService{
 	}
 
 	@Override
+	@Transactional
 	public String deleteStaffByStaffId(String staffId) {
 		Optional<Staff> optional = findStaffByStaffId(staffId);
 		Staff staff = optional.orElseThrow(() -> new StaffNotFoundException("Staff ID: "+staffId+" not found."));
@@ -155,13 +159,15 @@ public class StaffServiceImpl implements StaffService{
 	}
 
 	@Override
+	@Transactional(readOnly = true)
 	public Page<StaffDetailsDTO> getAllStaff(Pageable pageable) {
-		Page<Staff> allStaff = staffRepository.findAll(pageable);
+		Page<Staff> allStaff = staffRepository.findAllWithDetailsAndAddress(pageable);
 		log.info("Returning all staff details from application");
 		return allStaff.map(StaffDTOBuilder::buildStaffDetailsDTOUsingStaff);
 	}
 
 	@Override
+	@Transactional(readOnly = true)
 	public String getDoctorName(String doctorId) {
 		Optional<Staff> optional = findStaffByStaffId(doctorId);
 		Staff doctor = optional.orElseThrow(() -> new StaffNotFoundException("No staff user found with Id: "+doctorId));
@@ -171,6 +177,7 @@ public class StaffServiceImpl implements StaffService{
 	}
 
 	@Override
+	@Transactional(readOnly = true)
 	public String getSpecializationByDoctorId(String doctorId) {
 		Optional<Staff> optional = findStaffByStaffId(doctorId);
 		Staff doctor = optional.orElseThrow(() -> new StaffNotFoundException("No staff user found with Id: "+doctorId));
@@ -180,6 +187,7 @@ public class StaffServiceImpl implements StaffService{
 	}
 
 	@Override
+	@Transactional
 	public boolean resetPassword(ResetPasswordRequest request) {
 		String email = request.email();
 		StaffDetails staff = staffDetailsRepository.findByEmail(email).orElseThrow(() -> new StaffNotFoundException("Staff with email: "+email+" not found."));

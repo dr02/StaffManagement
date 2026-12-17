@@ -70,7 +70,7 @@ public class Staff {
 	@Column(name = "is_employee_active")
 	private Boolean isEmployeeActive;
 	
-	@OneToOne(cascade = CascadeType.ALL)
+	@OneToOne(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
 	@JoinColumn(name = "staff_details_id")
 	private StaffDetails staffDetails;
 	

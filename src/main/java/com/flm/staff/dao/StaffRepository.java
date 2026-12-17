@@ -3,6 +3,8 @@ package com.flm.staff.dao;
 import java.util.List;
 import java.util.Optional;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -16,6 +18,9 @@ public interface StaffRepository extends JpaRepository<Staff, String>{
 			+ "LOWER(s.lastname) LIKE LOWER(CONCAT('%',:name,'%')) OR "
 			+ "LOWER(CONCAT(s.firstname,' ',s.lastname)) LIKE LOWER(CONCAT('%',:name,'%'))" )
 	List<Staff> findStaffByName(String name);
+	
+	@Query(value = "SELECT s FROM Staff s LEFT JOIN FETCH s.staffAddress LEFT JOIN FETCH s.staffDetails", countQuery = "SELECT COUNT(s) FROM Staff s")
+	Page<Staff> findAllWithDetailsAndAddress(Pageable pageable);
 	
 	boolean existsByPhoneNumberAndStaffIdNot(String phoneNumber, String staffId);
 	
